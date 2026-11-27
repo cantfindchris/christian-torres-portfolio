@@ -3,12 +3,15 @@
 <section class="blog-page">
 
     <header class="blog-heading">
+
         <p class="blog-label">// LEARNING JOURNAL</p>
+
         <h1>Blog &amp; Writeups</h1>
+
         <p class="blog-intro">
-            Documenting my progress through networking, Linux,
-            programming, and cybersecurity labs.
+            Documenting my journey in IT and cybersecurity through hands-on projects, technical writeups, and real-world learning experiences.
         </p>
+
     </header>
 
     <div class="blog-posts">
@@ -16,39 +19,67 @@
         {{ range .RegularPages.ByDate.Reverse }}
 
         <article class="blog-card">
-{{ partial "terminal-header.html" (dict "title" "christian@portfolio: ~/writeups") }}
 
-            <div class="blog-card-meta">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">
-                    {{ .Date.Format "Jan 2, 2006" }}
-                </time>
+            <a class="blog-cover-link" href="{{ .RelPermalink }}">
+
+                {{ if .Params.cover }}
+
+                    <img
+                        class="blog-cover"
+                        src="{{ .Params.cover | relURL }}"
+                        alt="{{ .Params.cover_alt | default .Title }}"
+                        loading="lazy">
+
+                {{ else }}
+
+                    <div class="blog-cover-placeholder">
+                        <span>&gt;_</span>
+                        <small>// WRITEUP</small>
+                    </div>
+
+                {{ end }}
 
                 {{ with .Params.categories }}
-                    <span class="blog-category">{{ index . 0 }}</span>
+                    <span class="blog-cover-category">
+                        {{ index . 0 }}
+                    </span>
                 {{ end }}
-            </div>
 
-            <h2>
-                <a class="blog-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </h2>
-
-            {{ with .Description }}
-                <p class="blog-card-description">{{ . }}</p>
-            {{ else }}
-                <p class="blog-card-description">{{ .Summary | plainify | truncate 180 }}</p>
-            {{ end }}
-
-            {{ with .Params.tags }}
-                <div class="blog-tags">
-                    {{ range . }}
-                        <span class="blog-tag">{{ . }}</span>
-                    {{ end }}
-                </div>
-            {{ end }}
-
-            <a class="blog-read-more" href="{{ .RelPermalink }}">
-                Read writeup &rarr;
             </a>
+
+            <div class="blog-card-body">
+
+                <h2>
+                    <a class="blog-card-link" href="{{ .RelPermalink }}">
+                        {{ .Title }}
+                    </a>
+                </h2>
+
+                {{ with .Description }}
+
+                    <p class="blog-card-description">{{ . }}</p>
+
+                {{ else }}
+
+                    <p class="blog-card-description">
+                        {{ .Summary | plainify | truncate 180 }}
+                    </p>
+
+                {{ end }}
+
+                <div class="blog-card-footer">
+
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">
+                        {{ .Date.Format "Jan 2, 2006" }}
+                    </time>
+
+                    <span class="blog-reading-time">
+                        &#9201; {{ .ReadingTime }} min read
+                    </span>
+
+                </div>
+
+            </div>
 
         </article>
 
