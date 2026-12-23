@@ -1,7 +1,7 @@
 ---
 title: "My First Capture the Flag Competition"
 date: 2026-11-26
-draft: true
+draft: false
 description: "My first experience participating in a cybersecurity Capture the Flag competition at Montclair State University."
 categories: ["Cybersecurity"]
 tags: ["CTF", "Cybersecurity", "Learning Journey"]
